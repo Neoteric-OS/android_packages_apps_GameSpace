@@ -14,3 +14,5 @@ local.properties
 /prebuilts
 /SettingsLibParts
 /gradlew.bat
+config.bat
+node_modules
