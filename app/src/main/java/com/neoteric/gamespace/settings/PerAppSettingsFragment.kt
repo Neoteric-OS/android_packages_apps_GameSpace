@@ -22,17 +22,22 @@ import android.os.Bundle
 import android.view.View
 import androidx.preference.ListPreference
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragmentCompat
-import org.neoteric.preference.SwitchPreference
+
+import com.android.settingslib.widget.SettingsBasePreferenceFragment;
+
 import dagger.hilt.android.AndroidEntryPoint
+
 import com.neoteric.gamespace.R
 import com.neoteric.gamespace.data.GameConfig
 import com.neoteric.gamespace.data.SystemSettings
 import com.neoteric.gamespace.data.UserGame
 import com.neoteric.gamespace.utils.GameModeUtils
+
 import javax.inject.Inject
 
-@AndroidEntryPoint(PreferenceFragmentCompat::class)
+import org.neoteric.preference.SwitchPreference
+
+@AndroidEntryPoint(SettingsBasePreferenceFragment::class)
 class PerAppSettingsFragment : Hilt_PerAppSettingsFragment(),
     Preference.OnPreferenceChangeListener {
 
