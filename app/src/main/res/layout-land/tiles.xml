@@ -39,10 +39,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content" />
 
-    <com.neoteric.gamespace.widget.tiles.LockGestureTile
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
-
     <com.neoteric.gamespace.widget.tiles.AutoBrightnessTile
         android:layout_width="wrap_content"
         android:layout_height="wrap_content" />

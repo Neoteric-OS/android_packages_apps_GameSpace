@@ -39,7 +39,6 @@
     <string name="heads_up_title">提醒</string>
     <string name="fps_Info_title">帧率信息</string>
     <string name="stay_awake_title">保持唤醒</string>
-    <string name="lock_gesture_title">锁定手势</string>
 
     <string name="ringer_mode_title">铃声模式</string>
     <string name="ringer_mode_silent">静音</string>
