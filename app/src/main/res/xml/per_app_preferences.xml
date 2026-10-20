@@ -17,10 +17,6 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <Preference
-        android:key="headers"
-        android:persistent="false" />
-
     <ListPreference
         android:defaultValue="1"
         android:entries="@array/per_app_preferred_mode_entries"

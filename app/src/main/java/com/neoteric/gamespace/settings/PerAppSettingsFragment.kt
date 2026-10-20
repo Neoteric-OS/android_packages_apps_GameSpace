@@ -20,6 +20,9 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 
@@ -68,10 +71,18 @@ class PerAppSettingsFragment : Hilt_PerAppSettingsFragment(),
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        findPreference<Preference>("headers")?.apply {
-            layoutResource = R.layout.per_app_header
-            icon = currentGame?.loadIcon(context.packageManager)
-            title = context.packageManager?.let { currentGame?.loadLabel(it) }
+        (view as? ViewGroup)?.let { root ->
+            val headerView = layoutInflater.inflate(R.layout.per_app_header, root, false)
+            headerView.findViewById<ImageView>(android.R.id.icon)?.apply {
+                setImageDrawable(currentGame?.loadIcon(context.packageManager))
+            }
+            headerView.findViewById<TextView>(android.R.id.title)?.apply {
+                text = currentGame?.loadLabel(context.packageManager)
+            }
+            headerView.findViewById<TextView>(android.R.id.summary)?.apply {
+                visibility = View.GONE
+            }
+            root.addView(headerView, 0)
         }
         findPreference<ListPreference>(PREF_PREFERRED_MODE)?.apply {
             currentConfig?.mode?.let { value = it.toString() }
